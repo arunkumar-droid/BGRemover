@@ -20,8 +20,8 @@ object ImageUtil {
         val cr = ctx.contentResolver
 
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        cr.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
-            ?: throw IOException("Photo khul nahi payi")
+        val boundsStream = cr.openInputStream(uri) ?: throw IOException("Photo khul nahi payi")
+        boundsStream.use { BitmapFactory.decodeStream(it, null, bounds) }
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) throw IOException("Ye image file nahi lag rahi")
 
         var sample = 1
